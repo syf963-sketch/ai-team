@@ -1,0 +1,32 @@
+{
+  "task_id": "gb-20261204-002",
+  "created_at": "2026-12-04T13:55:50Z",
+  "created_by": "repo-gpu-bridge-build-02",
+  "type": "comfyui_generate",
+  "dry_run": false,
+  "status": "pending",
+  "claimed_by": null,
+  "claimed_at": null,
+  "finished_at": null,
+  "params": {
+    "workflow": "qwen-dual-workflow.json",
+    "prompt_summary": "BRIDGE TEST ONLY: frozen dual workflow verbatim, seed override 31003, output prefix redirected to bridge_test/. Not for team screening.",
+    "seed": 31003,
+    "count": 1,
+    "size": "1216x832",
+    "filename_prefix": "bridge_test/gb-20261204-002_s31003",
+    "timeout_sec": 900
+  },
+  "result": {
+    "pointer": null,
+    "files": [],
+    "note": null
+  },
+  "history": [
+    {
+      "ts": "2026-12-04T13:55:50Z",
+      "event": "created",
+      "by": "repo-gpu-bridge-build-02"
+    }
+  ]
+}
