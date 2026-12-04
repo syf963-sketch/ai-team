@@ -4,9 +4,9 @@
   "created_by": "repo-gpu-bridge-build-01",
   "type": "comfyui_generate",
   "dry_run": true,
-  "status": "pending",
-  "claimed_by": null,
-  "claimed_at": null,
+  "status": "claimed",
+  "claimed_by": "repo-gpu-bridge/build-01",
+  "claimed_at": "2026-12-04T07:42:16Z",
   "finished_at": null,
   "params": {
     "workflow": "qwen-dual-workflow.json",
@@ -25,6 +25,11 @@
       "ts": "2026-12-04T07:41:00Z",
       "event": "created",
       "by": "repo-gpu-bridge-build-01"
+    },
+    {
+      "ts": "2026-12-04T07:42:16Z",
+      "event": "claimed",
+      "by": "repo-gpu-bridge/build-01"
     }
   ]
 }
