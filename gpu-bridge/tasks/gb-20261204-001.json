@@ -4,10 +4,10 @@
   "created_by": "repo-gpu-bridge-build-01",
   "type": "comfyui_generate",
   "dry_run": true,
-  "status": "claimed",
+  "status": "done",
   "claimed_by": "repo-gpu-bridge/build-01",
   "claimed_at": "2026-12-04T07:42:16Z",
-  "finished_at": null,
+  "finished_at": "2026-12-04T07:42:20Z",
   "params": {
     "workflow": "qwen-dual-workflow.json",
     "prompt_summary": "DRY-RUN 示例单：不生成任何图片，仅验证任务单链路",
@@ -18,7 +18,7 @@
   "result": {
     "pointer": null,
     "files": [],
-    "note": null
+    "note": "dry-run simulation completed by build-01; no GPU contacted, no image generated, no cost. would_execute: WOULD ssh via /home/hatch/workspace/scripts/vast-ssh.sh to Vast instance 63708568 (ComfyUI API localhost:18188) | WOULD submit workflow=qwen-dual-workflow.json seed=31003 count=1 size=1216x832 | WOULD upload results to gpu-bridge/results/gb-20261204-001/ and link them in this task file"
   },
   "history": [
     {
@@ -29,6 +29,11 @@
     {
       "ts": "2026-12-04T07:42:16Z",
       "event": "claimed",
+      "by": "repo-gpu-bridge/build-01"
+    },
+    {
+      "ts": "2026-12-04T07:42:20Z",
+      "event": "done (dry-run)",
       "by": "repo-gpu-bridge/build-01"
     }
   ]
