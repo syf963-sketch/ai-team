@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T17:36:05Z",
+ "generated_at": "2026-12-04T18:36:04Z",
  "source": "local app.db read-only export (board-snapshot-export.py)",
  "items": [
   {
