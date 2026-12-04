@@ -1,2 +1,0 @@
-repo-quota-proxy selftest 2026-12-04T14:31:25Z
-harmless test file: push -> readback verify -> delete.
