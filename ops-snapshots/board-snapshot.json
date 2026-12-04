@@ -1,0 +1,164 @@
+{
+ "generated_at": "2026-12-04T17:12:42Z",
+ "source": "local app.db read-only export (board-snapshot-export.py)",
+ "items": [
+  {
+   "board": "xin-kuang-jia-liu-cheng-biao",
+   "table": "test_runs",
+   "title": "WorkBuddy 网页版接入测试",
+   "status": "done",
+   "updated_at": "2026-12-04T16:54:18Z",
+   "evidence": {
+    "md_files": [
+     "team-redesign-new-table-build.md"
+    ],
+    "gh_links": [],
+    "commit_ids": [
+     "caccb37d"
+    ]
+   }
+  },
+  {
+   "board": "xin-kuang-jia-liu-cheng-biao",
+   "table": "test_runs",
+   "title": "任务一：08号包姿势通道升级验证",
+   "status": "done",
+   "updated_at": "2026-12-03T19:22:57Z",
+   "evidence": {
+    "md_files": [
+     "comfyui-task-01-anchor-test-prompt-audit.md"
+    ],
+    "gh_links": [],
+    "commit_ids": []
+   }
+  },
+  {
+   "board": "ai-tuan-dui-liu-cheng-biao",
+   "table": "prod_stages",
+   "title": "方案一 · Animagine",
+   "status": "done",
+   "updated_at": "2026-12-02T16:33:00Z",
+   "evidence": {
+    "md_files": [],
+    "gh_links": [],
+    "commit_ids": []
+   }
+  },
+  {
+   "board": "ai-tuan-dui-liu-cheng-biao",
+   "table": "prod_stages",
+   "title": "方案三 · WAI v16",
+   "status": "done",
+   "updated_at": "2026-12-02T21:40:00Z",
+   "evidence": {
+    "md_files": [],
+    "gh_links": [],
+    "commit_ids": []
+   }
+  },
+  {
+   "board": "ai-tuan-dui-liu-cheng-biao",
+   "table": "prod_stages",
+   "title": "方案四 · NoobAI 1.1",
+   "status": "done",
+   "updated_at": "2026-12-02T21:40:00Z",
+   "evidence": {
+    "md_files": [],
+    "gh_links": [],
+    "commit_ids": []
+   }
+  },
+  {
+   "board": "ai-tuan-dui-liu-cheng-biao",
+   "table": "prod_stages",
+   "title": "方案五 · FLUX.2 Klein 4B",
+   "status": "done",
+   "updated_at": "2026-12-02T21:40:00Z",
+   "evidence": {
+    "md_files": [
+     "comfyui-task-01-klein-results.md"
+    ],
+    "gh_links": [],
+    "commit_ids": [
+     "00d0e545"
+    ]
+   }
+  },
+  {
+   "board": "ai-tuan-dui-liu-cheng-biao",
+   "table": "live_windows",
+   "title": "方案 v8 撰写 + Gate 2 送审包",
+   "status": "done",
+   "updated_at": "2026-12-02T09:08:32Z",
+   "evidence": {
+    "md_files": [
+     "comfyui-task-01-gate2-review-v8.md"
+    ],
+    "gh_links": [],
+    "commit_ids": []
+   }
+  },
+  {
+   "board": "ai-tuan-dui-liu-cheng-biao",
+   "table": "live_windows",
+   "title": "Gate 1 第八次重审",
+   "status": "done",
+   "updated_at": "2026-12-02T08:57:56Z",
+   "evidence": {
+    "md_files": [
+     "comfyui-task-01-gate1-review-v8.md"
+    ],
+    "gh_links": [],
+    "commit_ids": []
+   }
+  },
+  {
+   "board": "ai-tuan-dui-liu-cheng-biao",
+   "table": "live_windows",
+   "title": "脸 80% 依据核查",
+   "status": "done",
+   "updated_at": "2026-12-02T07:21:00Z",
+   "evidence": {
+    "md_files": [
+     "comfyui-task-01-face80-evidence.md"
+    ],
+    "gh_links": [],
+    "commit_ids": []
+   }
+  },
+  {
+   "board": "ai-tuan-dui-liu-cheng-biao",
+   "table": "adjust_loops(approved)",
+   "title": "方案五 · FLUX.2 Klein 4B",
+   "status": "approved",
+   "updated_at": "2026-12-02T21:40:00Z",
+   "evidence": {
+    "md_files": [
+     "comfyui-task-01-klein-results.md"
+    ],
+    "gh_links": [],
+    "commit_ids": [
+     "00d0e545"
+    ]
+   }
+  },
+  {
+   "board": "ai-tuan-dui-liu-cheng-biao",
+   "table": "adjust_loops(approved)",
+   "title": "方案六 · FLUX.1-dev FP8 + PuLID-FLUX",
+   "status": "approved",
+   "updated_at": "2026-12-02T21:40:00Z",
+   "evidence": {
+    "md_files": [
+     "comfyui-task-01-flux1-lora-round.md",
+     "comfyui-task-01-flux1-results.md"
+    ],
+    "gh_links": [],
+    "commit_ids": [
+     "0a054828",
+     "163d0a4d"
+    ]
+   }
+  }
+ ]
+}
