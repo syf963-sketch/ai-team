@@ -20,3 +20,15 @@
 - gatekeeper.log 新行原文：`2026-12-05T06:00:20Z WORKLOG CHECK books=5 ok=5 missing=0 field_missing=0`
 - gatekeeper-alerts.log 无 WORKLOG 报警行（不误报，符合预期）
 - gatekeeper.py 改后 19,142 字节，py_compile 通过。
+
+## 补充两点核实（2026-12-04 温哥华续查）
+
+背景：实施时中途补过两点要求，原回报未提，本节逐条核实——结论是两点在原代码里都**不在**，本次已补齐（gatekeeper.py 改前备份 gatekeeper.py.bak-worklogfix-20261205，只改 worklog-check 相关段，其他子命令未动，py_compile 通过）。
+
+1. **死指针检查——原本没有，刚补上。** 新增 extract_repo_pointers / repo_path_exists：条目里的「详细材料文件指针」若指向本仓库路径（裸 team-process/… 路径，或 github.com/syf963-sketch/ai-team 的 blob/tree 链接），经 Contents API 验存在，干净 404 才记 WORKLOG_DEAD_POINTER；指向仓库外的指针（本地路径、私有库、外部链接）一律跳过不报；网络等其他错误按「存在」处理，防误报。死指针计数进汇总行 dead_pointer=\<n\>，并令该本不计 ok。
+2. **首周只记录不报警——原本没有，刚补上。** 常量 WORKLOG_OBSERVE_DEADLINE＝2026-12-12 00:00（温哥华时间），即观察期覆盖到 2026-12-11 全天：期内 worklog-check 的全部问题行（WORKLOG_MISSING／WORKLOG_FIELD_MISSING／WORKLOG_DEAD_POINTER）经 report() 改标 WORKLOG_OBSERVE、只写 gatekeeper.log，不写 gatekeeper-alerts.log；2026-12-12 起自动恢复写 alerts，无需再改代码。
+
+验收：
+
+- 观察路由合成测试（临时日志文件＋构造的问题条目，不碰真实日志与真实五本）：5 本各触发 1 条 FIELD_MISSING＋1 条 DEAD_POINTER，10 条问题行全部以 WORKLOG_OBSERVE 落入临时 gatekeeper.log，临时 alerts 文件未生成；汇总 field_missing=5 dead_pointer=5 observe=1。
+- 真实五本手动跑：输出 `WORKLOG OK books=5 ok=5 missing=0 field_missing=0 dead_pointer=0 observe=1`；gatekeeper.log 新行原文：`2026-12-05T06:04:07Z WORKLOG CHECK books=5 ok=5 missing=0 field_missing=0 dead_pointer=0 observe=1`；gatekeeper-alerts.log 行数前后不变（190→190），其中 WORKLOG 行总数为 0，不误报。
