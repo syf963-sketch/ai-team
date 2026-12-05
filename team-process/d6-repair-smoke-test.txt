@@ -1,0 +1,1 @@
+D6 repair smoke test. Harmless file written via gateway to verify the resident committer drains the queue automatically. Will be deleted in the same test.
