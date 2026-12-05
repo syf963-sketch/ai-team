@@ -1,33 +1,15 @@
 {
- "generated_at": "2026-12-05T07:36:05Z",
+ "generated_at": "2026-12-05T08:36:03Z",
  "source": "local app.db read-only export (board-snapshot-export.py)",
  "items": [
   {
    "board": "xin-kuang-jia-liu-cheng-biao",
-   "table": "test_runs",
-   "title": "WorkBuddy 网页版接入测试",
+   "table": "pending_items",
+   "title": "机器执行衔接岗：Muse 机器工人自动接 WorkBuddy 干不了的机器活",
    "status": "done",
-   "updated_at": "2026-12-04T16:54:18Z",
+   "updated_at": "2026-12-05T08:03:08Z",
    "evidence": {
-    "md_files": [
-     "team-redesign-new-table-build.md"
-    ],
-    "gh_links": [],
-    "commit_ids": [
-     "caccb37d"
-    ]
-   }
-  },
-  {
-   "board": "xin-kuang-jia-liu-cheng-biao",
-   "table": "test_runs",
-   "title": "任务一：08号包姿势通道升级验证",
-   "status": "done",
-   "updated_at": "2026-12-03T19:22:57Z",
-   "evidence": {
-    "md_files": [
-     "comfyui-task-01-anchor-test-prompt-audit.md"
-    ],
+    "md_files": [],
     "gh_links": [],
     "commit_ids": []
    }
