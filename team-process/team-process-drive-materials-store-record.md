@@ -24,7 +24,7 @@
 | Grok 2号 | 通 | 暗号报对，可点链接直读 |
 | 豆包 | 不通 | 网页版自称无法访问外部链接；材料由 Muse 喂进其对话 |
 | DeepSeek | 不通 | 下载失败，只抓到链接片段；材料由 Muse 喂进其对话 |
-| WorkBuddy | 待测 | 测试结果未回，测完补记本表 |
+| WorkBuddy | 不通 | 沙箱屏蔽 Google 域名，六法皆败：约 10 分钟试了直接下载、网页导出、阅读代理、无头浏览器、IP 直连、DNS-over-HTTPS 六种办法均未拿到文件（drive.google.com、docs.google.com、googleapis 均超时），自述沙箱网络策略屏蔽 Google 核心域名，并明确拒绝编造暗号；材料由 Muse 喂进其会话（网页版账号「恕」，会话 https://www.workbuddy.cn/app/conversation/2129094867577139200） |
 
 ## 规矩落点
 
