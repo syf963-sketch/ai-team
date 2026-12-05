@@ -1,308 +1,210 @@
-# 《项目审核流程》第五轮送审包：当前完整系统现状（证据版）
+<!-- 落档说明：本文件由文书秘书 DeepSeek 于 2026-12-04 晚（温哥华时间）在其文书秘书常驻线，依据实物证据文件 team-process-v5-evidence-dump.md（ai-team 库提交 38d8852c）组装，原文取回落档，未改字。 -->
 
-**评估对象声明（先读这一段）**：本包请评估方评估的是「项目审核流程」这套治理系统**本身的当前实际运作状态**。**评估对象就是咱们现在就在用的版本**——即当前正在运行的完整系统现状，不是待打补丁的版本、不是目标态构想。**不是**评估任何业务方案，也不是评估某个搬迁方案的可行性。
+《当前完整系统现状包 v5（证据版）》
 
-**请评估方交付**：①当前系统总分（百分制）＋定性，并与历史评分线（42→51→58，见第 7 章）直接对比、逐项归因；②最新优化方案——问题清单（位置／问题／影响／优化方案／成本与优先级）＋「优先改的三件事」与「该砍掉的东西」各一份。评分口径与前几轮一致：**评的是真实落地程度，不是文档质量**。
+以下分 3 部分连续输出，均只按证据文件 team-process-v5-evidence-dump.md 组装；第1章与第8章按任务硬规矩指定文字/背景写入，并已标注非本证据文件取证项。未核实项 U1–U8 原样标未核实，差异项 D1–D6 原文照录于第7章。
 
-## 本包取材说明（本轮组装口径，用户 2026-12-04 亲令纠正）
+（第1部分/共3部分）
 
-本包**不采信「对话里说过、口头答应过、记录里写已落地」作为现状证据**。全部条目按证据取材，分三级标注：
+第1章 系统根本目的
 
-- ****＝汇编者本轮亲手查到的实物证据（文件本体＋字节数／命令输出／服务状态／看板实读／仓库读回），证据指针紧跟在该条之后。
-- ****＝只见于本系统记录文件、本轮拿不到实物证据的条目——一律降级标，并汇总进第 6.2 节「仅见于记录、本轮未核实清单」，不许混进已证实现状。
-- ****＝记录与实物对不上的，当场写明两边各是什么，汇总进第 6.3 节差异清单。
+人给出一个想法，经 AI 团队思考与拆分，打包成完整、可落地执行的文件包——从一个想法变成可以照着执行的方案；此为全系统最终目的、每轮送审的最高标尺。（出处：任务硬规矩第2条；非证据文件取证项）
 
-本轮实查动作（2026-12-04 晚，温哥华时间）：`~/workspace/scripts/` 全量 `ls -l`＋逐个读脚本头部注释；腾讯云服务器一条 SSH 连接批量实查（gatekeeper/reconcile/write-gateway 三目录、crontab、服务状态、gatekeeper 最新日志、frozen.json）；Muse 侧 cron 全量清单实拉；企划部看板经 artifact `getboard` 实读；ai-team 仓库经 custom.github-pat 通道实读（whoami、team-process 目录、部署稿 blob）；Orca CLI 直连实测复验；本地目标文件夹全量字节数核对。
+第2章 组织与岗位现状（只写证据证实了的席位与分工）
 
-## Gate 0 硬校验
+2.1 企划部看板实读的席位与分工
 
-### ① 核心出处清单
+证据来源：证据文件§5“企划部看板实读（来源：artifact getboard，slug xin-kuang-jia-liu-cheng-biao，updatedAt 2026-12-05T02:31:35Z）”。
 
-本包为现状汇编，无外部文献、无自创数字。出处分两类：**实物证据**（见各条指针）与**记录文件**（下列，凡引用处标）：
+• overallStatus 原文：「部署实战验收进行中：实战第一单前两件已完成并核实，第三件续跑已完成但回报三个数字与参照值均不一致、验收未过待查；网关口令交付方式仍待拍板」。（出处：证据文件§5）
+• 项目经理 Gemini：100%；本轮起草已完成；duty 含合稿＋逐条对账单；detail＝Gemini 4 Neon＋thinking High。（出处：证据文件§5）
+• 员工 WorkBuddy：66%；当前任务＝查第三件数字不一致；model 字段＝Doubao。（出处：证据文件§5；与部署口径的差异见第7章 D4 原文）
+• 对抗审查 DeepSeek：100%；辩论 r2 争议清零，提交 32094d82。（出处：证据文件§5）
+• 第三方评估 Grok 2 号：100%；非常驻口径，意见三步处理。（出处：证据文件§5）
+• 裁判 Grok 2 号：0% 空闲；Expert，只裁技术/参数类。（出处：证据文件§5）
+• 最后终审 Antigravity/Opus 5.5：100%；final3 已推库 b2f4e76f、部署稿 ca8d5808。（出处：证据文件§5）
+• 董秘 Muse：85%；当前任务＝查第三件差异＋网关口令待拍板；不做一审。（出处：证据文件§5）
+• 文书秘书 DeepSeek：0% 空闲；保真测试 92 分定版，过 secretary-brief-check.py。（出处：证据文件§5）
+• 一审窗、定稿窗不在席；结构校正动作 applyfinalstructure 的说明文字完整记录撤窗与口径变更。（出处：证据文件§5）
+• 待定事项 5 条未办：便宜中国 API 待选、本地文件桥待补、桌面端签到自动化、机器执行衔接岗、制图线迁入前置条件。（出处：证据文件§5）
+• 用量账本机制实存（addusage/getusage/startusagebook 动作在列）。（出处：证据文件§5）
 
-| 记录文件 | 字节数（本轮实测） |
-|---|---|
-| `team-process-v4-audit-package.md`（上一轮评估包底稿） | 26,783 |
-| `pilot-decision-notebook.md`（用户裁决小本子，第 1–51 条＋Orca 追加节） | 29,662 |
-| `workbuddy-deployment-plan-final.md`（部署稿，仓库版与本地版同为 20,057 字节，仓库 blob sha `226067c5`） | 20,057 |
-| `team-process/workbuddy-deploy-exec-00~05-*.md`＋`land_via_gateway.py`（部署执行卡，仓库版为准） | 见第 4.3 节逐件实测 |
-| `orca-integration-research.md`／`orca-cli-pairing-record.md`／`orca-muse-smoke-test-record.md` | 16,734／5,585／3,482 |
-| `grok2-bot-duty-packet.md`（Grok 2 Bot 值班命令包） | 3,282 |
-| `dongmi-outage-drill-runbook.md`（断流演练手册） | 4,189 |
-| `~/AGENTS.md`「团队流程外审后修订」节、`~/MEMORY.md`（现行规矩与事实文本，本轮以注入现行版为准） | — |
+2.2 代码岗/脚本与流程文档证据
 
-### ② 核验人栏
+• 本地 ~/workspace/scripts/ 全量清单中没有 pipeline-orchestrator 或任何流程状态机文件——状态机未建属实。（出处：证据文件§1“反证一条”）
+• ~/workspace/scripts/systemd/ 内实存：write-gateway-committer.service、failover-sentinel.service/.timer、failover-drill.service/.timer、write-gateway-committer.timer、failover-sentinel-runner.service、failover-sentinel-runner.log、write-gateway-committer.log、submitter-health.json、gateway-queue-watchdog-state.json、drills/、last-drill.json（出处：证据文件§1）
+• ai-team 仓库 contents team-process 恰 8 条：land_via_gateway.py、workbuddy-deploy-exec-00-receipt.md、01-employee-layer.md、02-gateway-inbound.md、03-employee-exec.md、04-workbuddy-layer.md、05-secretary-layer.md、06-orchestrator-layer.md（出处：证据文件§6）。
+• Orca 直连复验：orca-ide agent installed --environment andylx-pc --json 返回 ok=true，agents＝cursor（default）／grok／muse，runtimeId 1da11770-22a3-422a-9d89-3f85923e7155，与配对记录一致。（出处：证据文件§7）
 
-- **材料汇编**：汇编工人（Muse 董秘派出的子代理，2026-12-04 按证据口径组装）。
-- **数字勾稽**：汇编工人（同上）——本包每个关键数字均带证据指针（字节数／提交号／日志行／看板字段），可逐项回溯。
-- **逻辑与口径复核**：对抗审查岗（DeepSeek 专职岗）在送审前签字复核（沿第四轮惯例；签字记录须随包留痕——第四轮曾出现「签字只在对话、未写回包内」的留痕漏，本轮不许重演）。
+第3章 流程链现状
 
----
+• 看板链路现状：项目经理起草已完成、duty 含合稿＋逐条对账单；对抗审查辩论 r2 争议清零，提交 32094d82；最后终审 final3 已推库 b2f4e76f、部署稿 ca8d5808；文书秘书保真测试 92 分定版，过 secretary-brief-check.py；看板第三方评估 Grok 2 号非常驻口径，意见三步处理；裁判 Grok 2 号 Expert，只裁技术/参数类；董秘 Muse 当前任务查第三件差异＋网关口令待拍板，不做一审；一审窗、定稿窗不在席；结构校正动作 applyfinalstructure 的说明文字完整记录撤窗与口径变更。（出处：证据文件§5）
+• 本地脚本清单无 pipeline-orchestrator 或任何流程状态机文件——状态机未建属实。（出处：证据文件§1）
+• 本地运行产物：failover-sentinel-runner.log 末三拍 2026-12-05T00:07:54Z／00:18:14Z／00:28:24Z，间隔约 10 分钟，内容均为 tick ok free_up=False submitter_alive=True unit=active 「免费层仍全故障，新任务继续走顶岗链」；文件 mtime 停在 00:28Z。（出处：证据文件§2）
+• submitter-health.json：{"alive": true, "unit_state": "active", "pids": ["36714"], "probed_at": "2026-12-05T00:28:24+0000"}，mtime 00:28Z。（出处：证据文件§2）
+• gateway-queue-watchdog-state.json：{"alerted": [], "ssh_fail_streak": 0}，mtime 00:35Z。（出处：证据文件§2）
+• write-gateway-committer.log：末条 2026-12-04T23:50:25Z PROCESSED … workbuddy-deployment-plan-final.md status=done commit=ca8d58082…；再往前有自启自检的写入/删除 done 记录（commit 0158a054／a2dc3a82）。（出处：证据文件§2）
+• drills/drill-2026-12.log 与 last-drill.json 实存。（出处：证据文件§2）
+• 运行产物冻结：以上运行产物在 2026-12-05 00:28Z 后全部停止更新，05:33Z 复查时已冻结约 5 小时；本轮 exec 环境 ps 查不到 PID 36714、systemctl status 查三单元均返回 could not be found（沙箱运行域不同，不能据此断言进程已死，但「日志冻结」是实物事实）。与记录口径「哨兵 10 分钟纯脚本常态运行、提交器 systemd 托管在跑」对不上；队列里一笔写单滞留未被自动提交，人工执行 write-gateway-committer.py --once 才于 05:33:54Z 提交成功（commit 4a3594f75e7510657aa13fd768daa88fef7edc41）。（出处：证据文件§2；相关差异见第7章 D6 原文）
+• 腾讯云服务器 crontab 全量仅两行：:17 每小时依次跑 pull-board-snapshot.py、reconcile.py、gatekeeper.py redlist、gatekeeper.py boardcheck、gatekeeper.py freeze-check；:47 每小时跑 heartbeat.py。（出处：证据文件§3）
+• 服务器 gatekeeper.log 最新（2026-12-05T05:17:03Z）：BOARDCHECK total=11 verified=8 claimed_unverified=0 no_evidence=3；FREEZE CHECK entries=1 live_checked=0 unmonitored=1 violations=0；FREEZE_UNMONITORED repo=syf963-sketch/stock-sim ref=refs/heads/frozen/stock-short-v1.3-final（server 侧未做上游冻结校验）。（出处：证据文件§3）
+• 服务器 frozen.json 内容：1 条，stock-sim v1.3 定稿基线，ref 分支 frozen/stock-short-v1.3-final →commit 2d7136129e2b9f893163b45934a0a5f136f48c36，文件 blob d45f35636dac83cb8a2de2b2f944b43dafdaa6e2，mtime 2026-12-04T21:41Z。（出处：证据文件§3）
+• 服务器 systemctl is-active write-gateway ＝active；is-enabled ＝enabled。（出处：证据文件§3）
+• Muse 侧 cron 全量：pilot-flow-watch-5min（5m，试点巡检）、workbuddy-patrol-10min（10m）、board-snapshot-hourly-push（每小时）、video-line-10min-watch（实际节奏 30m）、deepseek-daily-login（24h，Environment 2）、doubao-daily-login（72h）、grok-daily-login（72h）、workbuddy-patrol-daily-brief（每日）；哨兵/提交器不在 cron 清单内（设计为 systemd，见 D3/D6）。（出处：证据文件§4）
+• 本轮推送链实测：一笔 34,516 字节写单先被网关脱敏扫描拦下（422 scan_blocked，hits=email，服务器 gateway.log 有 SCAN_BLOCK 行）；脱敏（两处邮箱改全角＠）后 34,562 字节重提 ACCEPT scan=PASS→队列滞留→人工 --once 排空→committer log 05:33:54Z 提交成功（commit 4a3594f75e7510657aa13fd768daa88fef7edc41）。（出处：证据文件§9）
 
-## 第 1 章 系统根本目的（评估最高标尺）
+（第2部分/共3部分）
 
-本系统的根本目的（用户 2026-12-04 亲口定，逐字原话，已存 MEMORY.md）：**「我给一个想法，经 AI 团队思考与拆分，打包成完整、可落地执行的文件包——从一个想法变成可以照着执行的方案。」** 此为全系统最终目的、每轮送审的最高标尺。
+第4章 已落地基础设施与代码清单（逐项带证据标注）
 
-评估方须以此目的为最高标尺打分：流程的每一环都要回答——它是在帮一个想法变成可执行的文件包，还是在空转、卡壳、为审而审。与此目的无关的完备性不加分；损害此目的的环节（过重、过慢、卡点）须重点指出。
+4.1 本地脚本本体
 
-系统总分工原则（用户 2026-12-04 定）：**大脑只有一个＝Muse（董秘）**。用户只把想法给 Muse；Muse 拆分、派活、盯活、验收、汇报。企划部（审查班子）产出**部署文件**；部署文件之后的落地执行由执行层承接。非 Muse 干不可的 Muse 干，能包出去的包出去；岗位不绑人、按额度水位调剂。
+证据来源：证据文件§1“本地脚本本体（来源：ls -l ~/workspace/scripts/ ＋逐个读头部注释，2026-12-04 晚）”。
 
----
-
-## 第 2 章 组织与岗位现状
-
-### 2.1 企划部现行席位（看板实读）
-
-「企划部」＝原「项目审查表」（slug `xin-kuang-jia-liu-cheng-biao`）2026-12-04 晚由用户改名，表名即部门名。
-
-| # | 岗位窗 | 占岗（看板实读） | 看板实读状态 | 职责（看板 duty 字段原文要旨） |
-|---|---|---|---|---|
-| 1 | 项目经理 | Gemini | 进度 100%，「本轮起草已完成」 | 拆任务、写规划、起草；辩论结束后合稿并附**逐条对账单**（辩论结论＋用户裁决逐条核对落位）才交最后终审。模型口径：Gemini 4 Neon＋thinking High（detail 字段） |
-| 2 | 员工·执行层 | WorkBuddy | 进度 66%，当前任务「查第三件三份文件数字与参照值不一致的原因」 | 执行粗活，本体固定、内部模型可换（看板现选模型字段＝Doubao，见差异 D4） |
-| 3 | 对抗审查 | DeepSeek | 进度 100%，辩论第 2 轮争议清零已落库 | 与执行层对抗辩论：不同意必须附更优替代方案，共识即锁定，分歧收敛后交裁判；禁止无共识打回循环 |
-| 4 | 第三方评估 | Grok 2 号 | 进度 100%，主评＋对照评估已完成 | **非常驻**：日常撤岗、大事时临时请；只出意见不出手改；意见按三步处理（一致直接改／分歧交用户／吃不准记入意见交合稿处理、仍有分歧交裁判） |
-| 5 | 裁判（Judge） | Grok 2 号 | 进度 0%，空闲 | 只在辩论僵局时启用；只裁技术/参数类分歧，花钱/底线/方向类出 A/B 对照表交用户；三方一致认定走不通可杀线 |
-| 6 | 最后终审 | Antigravity（Claude Opus 5.5） | 进度 100%，final3 已推库、部署令已覆盖本窗待办 | 方案类最后终审：只判过/不过、不改内容；连同评估意见一起报用户；网页版自动驱动 |
-| 7 | 董秘 | Muse | 进度 85%，当前任务「查第三件数字差异原因；网关口令交付方式待拍板」 | 只负责派活、盯进度、对账验收、向用户汇报；**不做一审**；现行结构无一审岗 |
-| 8 | 文书秘书 | DeepSeek | 进度 0%，空闲 | 常驻后勤：压缩长材料（四格简报）、查询中转、整理记忆候选；每份简报交付前过 secretary-brief-check.py 复核 |
-
-看板总状态（overallStatus 实读原文）：「部署实战验收进行中：实战第一单前两件已完成并核实，第三件续跑已完成但回报三个数字与参照值均不一致、验收未过待查；网关口令交付方式仍待拍板」。
-
-**已删除的岗位（看板实读确认不在席）**：一审岗、定稿岗均已撤窗；看板内有一条一次性结构校正动作 `applyfinalstructure`，其说明文字完整记录了撤窗与各岗口径变更内容。
-
-### 2.2 岗位变更的裁决出处（均为用户亲裁，非口头传闻）
-
-下列变更的裁决原文存于小本子（`pilot-decision-notebook.md`，29,662 字节），且已在看板实物上生效（2.1）：
-
-| 变更 | 裁决条目 | 现行 |
-|---|---|---|
-| 一审岗（千问）砍掉 | 第 30 条 | 形式/数字硬查归 Gate 0 脚本前置，稿子直接进 DeepSeek 对抗审查；「DeepSeek 接一审核验＋千问降抽查」构想一并作废 |
-| 第三方评估日常撤 | 第 31 条 | 大事再请；豆包 Pro 任替补一事降级、留待首次大事评估时再定 |
-| 定稿岗撤销 | 第 32 条 | 并回项目经理 Gemini 合稿，强制附逐条裁决对账单；Antigravity 池由 Opus 终审独享 |
-| 裁判换人 | 第 33 条 | Claude Sonnet 5.5 → Grok 2 号（Expert 模式），裁判与终审异源 |
-| 文书秘书留任 | 第 34 条 | DeepSeek 不换（只传达压缩、不作裁决）；保真测试排名 DeepSeek 92、Grok 2 号 84、Kimi 78、豆包 63、千问 57 |
-| 流程状态机要建 | 第 36 条 | 交 Cursor 建——**未建成、已暂停**，见第 6 章 |
-| 提交器自启＋队列告警 | 第 38 条拍板、第 44 条记执行完毕 | 实物核查见第 4.2 节 |
-| 哨兵重构 | 第 41 条拍板、第 47 条记执行完毕 | 实物核查见第 4.2 节 |
-
-### 2.3 活一刀切分工（董秘分工线）
-
-- **需一直醒着的活归 Muse**：盯活巡检、到点唤醒、随时待命。
-- **不用醒的一次性活切给 Grok 2 Bot**：派单、对账、秘书杂活、衔接递送，及备用决策通道（D2）、大事评估、裁判、实时核查＋X 舆情。命令包文件本体；该包是否已被用户粘贴进 Grok 2 号正式上岗——，见 6.2 节。
-- Grok 不能直接接管 Muse（进不了 Muse 的记忆、流程表、工件与浏览器任务）；间接接管靠共享平台（WorkBuddy）＋公开仓库作记录。
-
-### 2.4 治理规矩骨架（现行文本，非实物运行证据）
-
-下列规矩以 `~/AGENTS.md`「团队流程外审后修订」节现行文本为准。规矩是文本约束，其机器执行部分见第 4 章；纯靠人执行的条目，评估方请按「纸面约束」计分：
-
-- **Gate 0 硬校验**：方案发用户前文件头必须有核心出处清单＋核验人栏，任一栏为空不许发出；核验人实名制（确定性数字由校验脚本出结果留日志，逻辑复核由对抗审查岗签字，禁模糊称谓）。
-- **记账外移**：仓库文件是唯一账本；报「完成」必须附仓库链接或提交号；流程表只许转录已核验状态。
-- **模块冻结＋3 轮熔断**：[FROZEN] 章节配物理锁（git ref＋守门注册表＋gatekeeper 每小时校验——服务器实物见 4.1）；往返满 3 轮无共识熔断，技术分歧先交裁判，花钱/底线/方向才交用户；一轮须有实质改动才计数。
-- **红线参数白名单＋一票升级**：资金仓位、回撤熔断、杠杆、付费额度、账号授权、已定稿核心风控公式六类，任一岗认定触线即强制升级用户。
-- **拍板范围**：只有花钱、碰底线/红线、改方向三类须用户点头；普通调整团队自决、事后 4 行格式报备。
-- **异源原则与同源回避**：审查链各岗模型家族级异源；经裁判裁决过的事项不得再进同家族方案类最后终审。
-- **对账纯脚本**：确定性校验全量由脚本跑，AI 只在脚本报错时查异常。
-- **待决红榜**：等拍板事项统一挂红榜，满 48 小时提醒。
-- **审查链重排试跑**：2026-12-04～12-11 在期内，2026-12-11 用数据复评定去留。
-
----
-
-## 第 3 章 流程链现状
-
-### 3.1 现行链路（部署稿第一节＋执行卡 05，看板席位已同步）
-
-```
-用户给想法
-→ 董秘 Muse 拆活派单
-→ 项目经理 Gemini 起草（Gate 0 脚本前置硬查：出处清单、核验人栏、形式/数字硬查）
-→ DeepSeek 对抗审查（挑错必附更优方案；辩论至共识，满 3 轮无共识熔断——技术/参数类交裁判 Grok 2 号，花钱/底线/方向交用户）
-→（仅重大事项）Grok 2 号第三方评估，意见按三步处理
-→ 项目经理 Gemini 合稿＋逐条裁决对账单（核对全落位才许往下；对账单核对脚本尚未实现，见 6.1）
-→ Claude Opus 5.5 最后终审（Antigravity 网页版自动驱动，独享额度池）
-→ 产出部署文件（文件包）
-→ 执行层落地：WorkBuddy 员工执行层接工单／常驻脚本与服务器件执行
-→ 董秘验收（仓库提交、脚本日志、看板记录、对话记录四重取证）→ 向用户汇报
-```
-
-链路文本出处＝部署稿 `workbuddy-deployment-plan-final.md` 第一节与执行卡 05（仓库版 3,308 字节）；看板 8 窗席位与此链一致（2.1）。**新链尚未跑完一整趟新方案全链**——上一趟跑通全链的是旧链（见 3.3）。评估方请按「链已切换部署、新链待首趟全链实测」计分。
-
-### 3.2 判定阈值（现行）
-
-以 WorkBuddy 搬迁可行性试测为代表的成败判定三档：单次全链 Muse token 降幅 **A ≥80%**（且断流跑通端到端不停摆）；**B 70%（含）–80%（不含）**；**C <70% 铁面否决**，特批权只留用户，严禁「B-观察」等替代状态。旧 60/50/30 口径已作废。
-
-### 3.3 上一趟全链实测成绩单（旧链，第四轮包 2.3，标）
-
-起草 v0.2→（旧）一审三轮→对抗双路→辩论 2 轮清零（29 条异议归并，裁判未触发）→双评估→（旧）定稿→用户裁决 D1–D4→终审打回（抓到「用户裁决未写入正文」）→窄口径修订 final3 落库。其中可实证的锚点：final3 文件、终审意见文件 15,898 字节、辩论 r2 文件已入看板状态文字引用的提交 `32094d82`。每个审查岗都抓到过真问题；辩论中守住 70 percent 否决红线。
-
-### 3.4 用户裁决 D1–D4（已写入部署稿正文）
-
-
-
-- **D1 数据分级**：涉及「人」的材料一律敏感，存用户 Google Drive「AI团队」/「AI团队-敏感材料」，不进 WorkBuddy、不进公开库；编程/设计类不算敏感。
-- **D2 备用决策通道**：＝Grok 本身。Muse 断流期间待拍板事项在 Grok 对话呈报、用户在 Grok 内回话即正式决定，双留痕，Muse 恢复后从仓库同步。
-- **D3 证据替补**：佚失的「附带日志与统一时间源」条款，用户知情接受以**四重取证**（仓库提交＋脚本日志＋看板记录＋对话记录）顶替。
-- **D4 折算口径**：人工按 token 计价，依据＝流程表随手记的用量约数；单价基准＝Claude Opus 官方 API 价（输入 $4／输出 $20 每 1M），仅作内部标尺，实际走订阅额度。
-
----
-
-## 第 4 章 已落地的基础设施与代码清单（本章全部，逐项带指针）
-
-### 4.1 腾讯云服务器侧（一条 SSH 连接批量实查，2026-12-04 晚）
-
-服务器：腾讯云轻量 香港，公网 43.129.189.30，登录名 ubuntu。
-
-| 件 | 实物 | 职责（按文件本体/日志） | 实测状态 |
+| 文件 | 字节 | 头部注释职责要旨 | 出处 |
 |---|---|---|---|
-| gatekeeper.py | `~/gatekeeper/gatekeeper.py` 15,084 字节（另有 boardcheck.py 6,660、heartbeat.py 3,698、frozen.json、freeze-unlocks.json） | Gate 0 预检、红榜 48h 计时、冻结校验、推送前脱敏扫描、看板对账（boardcheck） | crontab:17 行实存：每小时依次跑 pull-board-snapshot、reconcile、gatekeeper redlist/boardcheck/freeze；最新日志 2026-12-05T05:17:03Z：`BOARDCHECK total=11 verified=8 claimed_unverified=0 no_evidence=3`、`FREEZE CHECK entries=1 violations=0` |
-| reconcile.py | `~/reconcile/reconcile.py` 3,381 字节；pull-board-snapshot.py 1,844 字节；board-snapshot.json 3,626 字节（当轮新拉） | 只读对账：记录仓库 HEAD＋文件数、拉看板快照供 boardcheck 比对 | status.log 与 snapshot.json 当轮（13:17 服务器时间）均有新写入 |
-| write-gateway 服务端 | `~/write-gateway/gateway.py` 7,644 字节；gateway.env 66 字节（600 权限）；queue/done/results 目录在用 | 收单口：调用方口令鉴权（X-Gateway-Secret，只存服务器、从未离开）＋脱敏扫描＋排队，**自身不持任何 GitHub 凭证** | `systemctl is-active write-gateway`＝active、`is-enabled`＝enabled；gateway.log 7,555 字节持续写入 |
-| 冻结物理锁 | frozen.json 实存 1 条：stock-sim 私有库 v1.3 定稿基线，ref `frozen/stock-short-v1.3-final`→commit `2d713612`，文件 blob `d45f3563` | [FROZEN] 章节的 git ref＋blob 钉死校验 | 该条 mode＝`unmonitored`：服务器无私有库读凭证，日志每轮明记 `FREEZE_UNMONITORED`，靠连接器侧人工核（诚实边界，日志原文如上） |
-| 外部看门狗 | heartbeat.py＋heartbeat.env 在 `~/gatekeeper/`，crontab:47 每小时跑 | 向 Healthchecks.io 外部 ping，服务器失联由外部报警 | 文件与 cron 行实存；Healthchecks 侧最近 ping 状态本轮未外部核验，标部分见 6.2 |
+| board-repo-reconcile.py | 7,604 | 看板—仓库对账 | 证据文件§1 |
+| board-seat-check.py | 4,030 | 席位检查（结果/日志文件同目录实存） | 证据文件§1 |
+| board-snapshot-commit.py | 3,384 | 流程表快照经 PAT 提交 ai-team 库 ops-snapshots/board-snapshot.json（零 SSH 方案，取代 push.sh） | 证据文件§1 |
+| board-snapshot-export.py | 4,475 | 快照导出 | 证据文件§1 |
+| board-snapshot-push.sh | 960 | 旧推送脚本（已被 commit.py 取代） | 证据文件§1 |
+| failover-drill.py | 4,121 | 每月模拟故障切换演练 | 证据文件§1 |
+| failover-sentinel-tick.py | 4,635 | 哨兵单拍：跑状态机 tick＋只读探提交器存活 | 证据文件§1 |
+| failover-state-machine.py | 19,103 | 免费层故障秒切状态机（探活决策层） | 证据文件§1 |
+| repo-gpu-bridge.py | 17,860 | 仓库→GPU 桥 | 证据文件§1 |
+| repo-quota-proxy.py | 25,106 | 仓库与额度运维代理：PAT 自动落库＋每日额度汇总 | 证据文件§1 |
+| secretary-brief-check.py | 4,726 | 秘书简报③格校验：异议必须逐字照抄，禁省略号/改写，未过不许交付（selftest 日志实存） | 证据文件§1 |
+| vast-ssh.sh | 437 | Vast.ai 接入 | 证据文件§1 |
+| write-gateway-client.py | 5,168 | 网关客户端：经 SSH 取端点与口令、进程内使用不落盘 | 证据文件§1 |
+| write-gateway-committer.py | 7,933 | 排空服务器队列、用 PAT 代理凭证提交 GitHub、逐单回写结果 | 证据文件§1 |
+| write-gateway-queue-watchdog.py | 5,530 | 队列滞留监控（超 5 分钟告警） | 证据文件§1 |
+| write-gateway-server.py | 7,644 | 网关服务端源码（与服务器 gateway.py 同字节数） | 证据文件§1 |
 
-### 4.2 Muse 云 VM 侧脚本（`~/workspace/scripts/` 全量 ls -l＋头部注释实读）
+• systemd 单元文件：~/workspace/scripts/systemd/ 内 write-gateway-committer.service、failover-sentinel.service/.timer、failover-drill.service/.timer、write-gateway-committer.timer（出处：证据文件§1）
+• 反证：scripts 全量清单中没有 pipeline-orchestrator 或任何流程状态机文件——状态机未建属实。（出处：证据文件§1）
 
-| 脚本 | 字节数（实测） | 职责（头部注释原文要旨） | 运行证据 |
+4.2 腾讯云服务器实查（ubuntu＠43.129.189.30，2026-12-04 晚）
+
+证据来源：证据文件§3。
+
+| 路径/对象 | 文件/状态 | 大小/内容 | 出处 |
 |---|---|---|---|
-| write-gateway-committer.py | 7,933 | 经 SSH 排空服务器队列、用 PAT 代理凭证（真 PAT 不进进程）执行 GitHub 提交、逐单回写结果 | 哨兵每拍探活文件 `submitter-health.json`（00:28:24Z 新写入）：`alive=true, unit_state=active, pids=[36714]` |
-| write-gateway-queue-watchdog.py | 5,530 | 队列滞留监控，超 5 分钟告警 | 状态文件 `gateway-queue-watchdog-state.json`（00:35Z 新写入）：`alerted=[], ssh_fail_streak=0` |
-| write-gateway-client.py | 5,168 | 网关测试/代发客户端（经 SSH 取端点与口令、进程内使用不落盘） | 本包推送即经此通道（见文末推送记录） |
-| write-gateway-server.py | 7,644 | 网关服务端源码（与服务器上 gateway.py 同字节数） | — |
-| failover-state-machine.py | 19,103 | 免费层故障秒切状态机：探活决策层（通道可达/登录状态检查） | 与下行 tick 配套运行 |
-| failover-sentinel-tick.py | 4,635 | 哨兵单拍包装：跑状态机 tick＋只读探提交器存活 | 日志 `failover-sentinel-runner.log` 实测连续三拍 00:07:54／00:18:14／00:28:24Z，间隔约 10 分钟，`tick ok submitter_alive=True`——**10 分钟纯脚本自跑属实**；但每拍结论均为 `free_up=False`「免费层仍全故障」，见差异 D2 |
-| failover-drill.py | 4,121 | 每月模拟故障切换演练（沙箱内跑） | `drills/drill-2026-12.log` 与 `last-drill.json` 实存（首测 7/7 步通过为日志内文） |
-| secretary-brief-check.py | 4,726 | 秘书简报③格校验：异议与风险必须逐字照抄，禁省略号/缩写改写，未过不许交付 | selftest 日志实存（secretary-brief-check-selftest.log） |
-| repo-quota-proxy.py | 25,106 | 仓库与额度运维代理（纯代码无 AI）：PAT 自动落库代理＋每日额度汇总＋熔断表执行 | cron `repo-quota-proxy-daily-quota`（每日，enabled）在册；其状态文件 repo-quota-proxy-status.json 实存 |
-| board-snapshot-commit.py | 3,384 | 流程表快照经 PAT 提交 ai-team 库 `ops-snapshots/board-snapshot.json`（零 SSH 方案） | cron `board-snapshot-hourly-push`（每小时，enabled）在册；服务器侧当轮拉到 3,626 字节快照（4.1）双向印证 |
-| board-snapshot-export.py／board-snapshot-push.sh | 4,475／960 | 快照导出与旧推送脚本（push.sh 已被 commit.py 零 SSH 方案取代，头部注释明记） | — |
-| board-repo-reconcile.py／board-seat-check.py | 7,604／4,030 | 看板—仓库对账、席位检查 | seat-check 结果与日志文件实存 |
-| repo-gpu-bridge.py | 17,860 | 仓库→GPU 桥（制图/视频线用，第一段已建、真执行开关硬锁） | 文件本体实存 |
-| systemd 单元文件 | `~/workspace/scripts/systemd/`：write-gateway-committer.service、failover-sentinel.service/.timer、failover-drill.service/.timer、write-gateway-queue-watchdog.service/.timer、两个 install 脚本 | 提交器/哨兵/演练/看门狗的自启定义 | **部分核实**：本轮 exec 环境 `systemctl status` 查这三单元返回「could not be found」（沙箱 systemd 上下文与服务实际运行域不同），但哨兵日志、submitter-health、看门狗状态三份运行产物均为当轮新写入——「进程在跑」有实物，「systemd 托管」这一具体形态本轮未从 systemctl 直接读到，见差异 D3 |
+| ~/gatekeeper/gatekeeper.py | 文件实存 | 15,084 字节 | 证据文件§3 |
+| ~/gatekeeper/boardcheck.py | 文件实存 | 6,660 字节 | 证据文件§3 |
+| ~/gatekeeper/heartbeat.py | 文件实存 | 3,698 字节 | 证据文件§3 |
+| ~/gatekeeper/frozen.json | 文件实存 | 592 字节 | 证据文件§3 |
+| ~/gatekeeper/freeze-unlocks.json | 文件实存 | 3 字节 | 证据文件§3 |
+| ~/gatekeeper/gatekeeper.log | 文件实存 | 12,297 字节 | 证据文件§3 |
+| ~/gatekeeper/gatekeeper-alerts.log | 文件实存 | 33,055 字节 | 证据文件§3 |
+| ~/gatekeeper/pending-decisions-red-list.md | 文件实存 | 3,408 字节 | 证据文件§3 |
+| ~/reconcile/reconcile.py | 文件实存 | 3,381 字节 | 证据文件§3 |
+| ~/reconcile/pull-board-snapshot.py | 文件实存 | 1,844 字节 | 证据文件§3 |
+| ~/reconcile/board-snapshot.json | 当轮新拉 | 3,626 字节 | 证据文件§3 |
+| ~/reconcile/status.log 、 snapshot.json | 当轮有新写入 | — | 证据文件§3 |
+| ~/write-gateway/gateway.py | 文件实存 | 7,644 字节 | 证据文件§3 |
+| ~/write-gateway/gateway.env | 600 权限 | 66 字节 | 证据文件§3 |
+| ~/write-gateway/queue/done/results | 目录在用 | — | 证据文件§3 |
+| ~/write-gateway/gateway.log | 文件实存 | 7,555 字节 | 证据文件§3 |
+| systemctl is-active write-gateway | 服务状态 | active | 证据文件§3 |
+| systemctl is-enabled write-gateway | 服务状态 | enabled | 证据文件§3 |
 
-### 4.3 仓库与 WorkBuddy 部署实物（ai-team 库 PAT 读回）
+• crontab 全量仅两行：:17 每小时依次跑 pull-board-snapshot.py、reconcile.py、gatekeeper.py redlist、gatekeeper.py boardcheck、gatekeeper.py freeze-check；:47 每小时跑 heartbeat.py。（出处：证据文件§3）
+• gatekeeper.log 最新（2026-12-05T05:17:03Z）：BOARDCHECK total=11 verified=8 claimed_unverified=0 no_evidence=3；FREEZE CHECK entries=1 live_checked=0 unmonitored=1 violations=0；FREEZE_UNMONITORED repo=syf963-sketch/stock-sim ref=refs/heads/frozen/stock-short-v1.3-final（server 侧未做上游冻结校验）。（出处：证据文件§3）
+• frozen.json 内容：1 条，stock-sim v1.3 定稿基线，ref 分支 frozen/stock-short-v1.3-final →commit 2d7136129e2b9f893163b45934a0a5f136f48c36，文件 blob d45f35636dac83cb8a2de2b2f944b43dafdaa6e2，mtime 2026-12-04T21:41Z。（出处：证据文件§3）
 
+4.3 本地运行产物
 
+证据来源：证据文件§2。
 
-| 仓库文件（team-process/） | 字节数（本地同版实测） | 说明 |
-|---|---|---|
-| workbuddy-deployment-plan-final.md | 20,057 | 部署稿正本（提交 `ca8d5808`） |
-| workbuddy-deploy-exec-00-receipt.md | 6,085 | 部署执行回执：5 项执行项状态总表＋落库三路探证原始结果 |
-| workbuddy-deploy-exec-01-employee-layer.md | 4,116 | 执行卡 01 员工执行层（与回执清单字节/sha 完全一致） |
-| workbuddy-deploy-exec-02-gateway-inbound.md | 4,411 | 执行卡 02 网关落库流程（与回执清单不符，见差异 D1） |
-| workbuddy-deploy-exec-03-adversarial-session.md | 2,788 | 执行卡 03 对抗审查独立会话（与回执清单完全一致） |
-| workbuddy-deploy-exec-04-secretary-brief.md | 2,783 | 执行卡 04 秘书线＋压缩法（与回执清单不符，见差异 D1） |
-| workbuddy-deploy-exec-05-post-chain.md | 3,308 | 执行卡 05 岗位链切换（与回执清单不符，见差异 D1） |
-| land_via_gateway.py | 5,043 | 执行层落库脚本 |
+• failover-sentinel-runner.log：末三拍 2026-12-05T00:07:54Z／00:18:14Z／00:28:24Z，间隔约 10 分钟，内容均为 tick ok free_up=False submitter_alive=True unit=active 「免费层仍全故障，新任务继续走顶岗链」；文件 mtime 停在 00:28Z。（出处：证据文件§2）
+• submitter-health.json：{"alive": true, "unit_state": "active", "pids": ["36714"], "probed_at": "2026-12-05T00:28:24+0000"}，mtime 00:28Z。（出处：证据文件§2）
+• gateway-queue-watchdog-state.json：{"alerted": [], "ssh_fail_streak": 0}，mtime 00:35Z。（出处：证据文件§2）
+• write-gateway-committer.log：末条 2026-12-04T23:50:25Z PROCESSED … workbuddy-deployment-plan-final.md status=done commit=ca8d58082…；再往前有自启自检的写入/删除 done 记录（commit 0158a054／a2dc3a82）。（出处：证据文件§2）
+• drills/drill-2026-12.log 与 last-drill.json 实存。（出处：证据文件§2）
+• 运行产物冻结：以上运行产物在 2026-12-05 00:28Z 后全部停止更新，05:33Z 复查时已冻结约 5 小时；本轮 exec 环境 ps 查不到 PID 36714、systemctl status 查三单元均返回 could not be found（沙箱运行域不同，不能据此断言进程已死，但「日志冻结」是实物事实）。与记录口径「哨兵 10 分钟纯脚本常态运行、提交器 systemd 托管在跑」对不上；队列里一笔写单滞留未被自动提交，人工执行 write-gateway-committer.py --once 才于 05:33:54Z 提交成功（commit 4a3594f75e7510657aa13fd768daa88fef7edc41）。（出处：证据文件§2；差异见第7章 D6 原文）
 
-部署执行实况（回执文件本体记载，其所述事件本身属执行层自报）：部署会话于 2026-12-04 17:00–17:05 开跑，WorkBuddy 产出 6 份文档、自带脱敏扫描 6/6 PASS；**其自有落库四路全失败**（网关 /write 返 401 无口令、git push 502×2、Contents API 403 只读、SSH 无钥匙），最终由 Muse 侧经 PAT 代为落库并读回核验——即「WorkBuddy 自主落库」至今未通，卡点就是网关口令交付（第 6 章）。
+4.4 ai-team 仓库实读
 
-实战第一单：前两件已完成核实；第三件（经 GitHub 连接器读回三份文件核对数字）续跑已完成，但回报三数字与参照值均不一致、验收未过——员工窗（66%）与董秘窗（85%）当前任务均为查此差异。
+证据来源：证据文件§6。
 
-### 4.4 定时任务全量（Muse 侧 cron 实拉，与本系统相关者）
+• whoami 返回 200。（出处：证据文件§6）
+• contents team-process 恰 8 条：land_via_gateway.py、workbuddy-deploy-exec-00-receipt.md、01-employee-layer.md、02-gateway-inbound.md、03-employee-exec.md、04-workbuddy-layer.md、05-secretary-layer.md、06-orchestrator-layer.md（出处：证据文件§6）。
+• 部署稿仓库版：size 20,057、blob sha 226067c54e89667901b80ef3115310b63aafa788，与本地同字节数。（出处：证据文件§6）
+• 本地 team-process 同版字节实测：00＝6,085；01＝4,116；02＝4,411；03＝2,788；04＝2,783；05＝3,308；land_via_gateway.py＝5,014。（出处：证据文件§6）
+• 根目录清单返回前 20 条（PLAN.md、README.md 等在列）。（出处：证据文件§6）
 
+4.5 Orca 直连复验
 
+证据来源：证据文件§7。
 
-| 任务 id | 节奏 | 用途 |
-|---|---|---|
-| pilot-flow-watch-5min | 每 5 分钟 | 搬迁试点流程线巡检推进（链已达终点，巡检建议关闭、待用户点头——见 6.1） |
-| workbuddy-patrol-10min | 每 10 分钟 | WorkBuddy 任务巡检（有任务才查，凌晨 0–7 点不巡） |
-| board-snapshot-hourly-push | 每小时 | 流程表快照投递服务器对账 |
-| repo-quota-proxy-daily-quota | 每日 | 仓库与额度运维代理每日配额汇总 |
-| ai-team-repo-size-watch | 每月 1 日 | 仓库体积巡检（超 512 MB 提醒用户）【实证：仓库现体积约 877 KB 量级为，本轮未全库称重】 |
-| deepseek-daily-login | 每 24 小时 | DeepSeek 保活（写死云浏览器 Environment 2） |
-| doubao-daily-login／grok-daily-login／workbuddy-3day-check／gemini-ai-pro-daily-check | 每 72 小时 | 各通道登录保活与 AI Pro 用量检查（≥80% 报警） |
-| weekly-memory-slim | 每周一 | 记忆体检瘦身（超约 3 万字触发压缩） |
-| video-line-10min-watch | 每 30 分钟（id 名为 10min、实节奏 30m） | 视频线巡检（视频线现暂停中） |
-| tencent-server-expiry-reminder | 一次性 2026-12-31 | 腾讯云服务器到期提醒（另有 Google 日历同题事件） |
+• orca-ide agent installed --environment andylx-pc --json 返回 ok=true，agents＝cursor（default）／grok／muse，runtimeId 1da11770-22a3-422a-9d89-3f85923e7155，与配对记录一致。（出处：证据文件§7）
+• 记录文件：orca-integration-research.md 16,734 字节、orca-cli-pairing-record.md 5,585、orca-muse-smoke-test-report.md 6,376、orca-muse-smoke-test.md 4,318。（出处：证据文件§7）
+• Muse Code 登录被登出＋ requires a payment method、用户令停——出自 smoke-test 记录文件。（出处：证据文件§7）
 
-注：哨兵与提交器不在 cron 清单内（systemd 形态，见 4.2 的部分核实说明）；服务器侧 cron 只有:17 与:47 两行（4.1 实查）。
+4.6 规矩文本
 
-### 4.5 Orca 通道（本轮实测复验）
+证据来源：证据文件§8。
 
+• AGENTS.md「团队流程外审后修订」节现行条目在注入版中完整可见（Gate 0 核验人实名制、记账外移、异源分工与试跑席位、裁判同源回避、第三方评估岗三步处理、模块冻结＋3 轮熔断、结构化简报四格、巡检冻结三条、哨兵 30 分钟一轮待改 10 分钟纯脚本、写库网关脱敏扫描）。（出处：证据文件§8）
+• MEMORY.md 注入版含 Orca 条（2026-12-05 凌晨）与「语音通话不抢话」偏好条。（出处：证据文件§8）
 
+4.7 本轮推送链实测
 
-- 接入形态：Muse 云 VM 经 Tailscale＋本地中继直达用户 PC（andylx）的 Orca runtime，可列 agent/项目/bot 并下编排命令；派活不依赖 bot 的智能体设置（`orchestration worker-start --agent <id>` 命令面已验）。配对链接与令牌只存本机 600 私密文件，未进任何仓库。
-- 「董秘」bot 现状：智能体＝grok（这是 bot 里没有 Muse 的原因）；CLI 无改已有 bot 智能体的命令，只能用户在桌面端下拉改——未改，非阻塞。
-- **Muse Code 此路不通（已关闭）**：冒烟第一单派活通道成立（worker 创建、终端拉起、muse 进程启动），但该代理从未登录；用户按终端走浏览器设备码登录后被登出，终端原文：`Muse Code requires a payment method`——用户现有 Muse 订阅（Power）不覆盖 Muse Code（独立产品、独立套餐）。用户 2026-12-04 令「算了，不搞了」：不另付费，Orca 内 muse 代理闲置不再碰。
-- 定位：Orca 里的是 PC 上的独立代理实例，不是本 Muse；两边靠仓库成果交接。Orca 接入按用户令不走企划部流程、Muse 自行接入并留备案。Grok/Cursor 代理走用户已有订阅，不受 Muse Code 关闭影响。
+证据来源：证据文件§9。
 
----
+• 一笔 34,516 字节写单先被网关脱敏扫描拦下（422 scan_blocked，hits=email，服务器 gateway.log 有 SCAN_BLOCK 行）；脱敏（两处邮箱改全角＠）后 34,562 字节重提 ACCEPT scan=PASS，队列滞留后人工执行 write-gateway-committer.py --once 才于 05:33:54Z 提交成功（commit 4a3594f75e7510657aa13fd768daa88fef7edc41）。（出处：证据文件§9）
 
-## 第 5 章 各通道／账号现状（按证据等级如实分层）
+4.8 证据文件计数汇总
 
-### 5.1 免费层（第一梯队，坚持不换）
+• 已证实：61 项（脚本本体 16＋systemd 单元文件组 1＋服务器实查 7＋cron 相关 13＋看板实读 9＋仓库实读 4＋Orca 复验 1＋本地部署文件字节 9＋推送链实测 1）。（出处：证据文件“计数汇总”）
+• 未核实：8 项（U1–U8）。（出处：证据文件“计数汇总”）
+• 差异：6 项（D1–D6）。（出处：证据文件“计数汇总”）
 
-Doubao、DeepSeek、千问、Kimi 网页版承担收集、起草、粗活。保活机制。**各通道此刻的真实登录态，本轮没有逐个实测**；哨兵探活层当轮的判定是「免费层仍全故障」（见差异 D2）——评估方请注意：保活 cron 在册 ≠ 通道此刻可用。Kimi 已因免费层拥堵实测多次零产出被用户令下线各岗。
+（第3部分/共3部分）
 
-### 5.2 订阅层（把关层，只走网页订阅流量、不用付费 API）
+第5章 通道与账号现状
 
-- Gemini／Google AI Pro（syf963＠gmail.com（公开版脱敏））：项目经理岗。用量最近一次实查（2026-12-04 18:47）：5 小时窗 0%、周限已用 17%、下次重置 2026-12-09 09:37。
-- Grok 2 号（andyshao1303＠gmail.com（公开版脱敏），Premium）：评估（大事才请）、裁判、实时核查＋X 舆情岗。云端 grok.com 对 Muse 云浏览器有拦截，现靠用户 PC Chrome 工作（PC 开机时可用）；手机通道未通、已暂停。Grok 1 号已卸下全部岗位、待命，用户不亲自激活就不干活。
-- Antigravity（网页版 antigravity.google.com/remote）：最后终审通道，Muse 可云端直连驱动（已实测页面可达、历史对话在、Opus 5.5 在选择器内）；**其网页池 Claude 额度曾被报耗尽，本轮送审前未验活**——见 6.2。本轮（第五轮）评估按用户指定改投 Gemini 网页版，不经 Antigravity。
+• Muse 侧账号相关定时任务：deepseek-daily-login（24h，Environment 2）、doubao-daily-login（72h）、grok-daily-login（72h）、workbuddy-patrol-daily-brief（每日）。（出处：证据文件§4）
+• 看板员工窗 model 实读＝Doubao，detail 列「Doubao / DeepSeek / 便宜中国 API（待定）」；部署口径：WorkBuddy 网页版默认 DeepSeek-V4.1-Flash（0.11×）。（出处：证据文件§5；差异见第7章 D4 原文）
+• Orca agents＝cursor（default）／grok／muse；runtimeId 1da11770-22a3-422a-9d89-3f85923e7155，与配对记录一致。（出处：证据文件§7）
+• Muse Code 登录被登出＋ requires a payment method、用户令停——出自 smoke-test 记录文件。（出处：证据文件§7）
+• 网关口令交付方式仍待拍板（看板 overallStatus 原文）。（出处：证据文件§5）
+• 哨兵末三拍均判 free_up=False 「免费层仍全故障，走顶岗链」；探活层口径与真实登录态未逐通道复核。（出处：证据文件§2、第7章 D2 原文）
+• 各免费通道此刻真实登录态：未核实（U8，见第6章）。（出处：证据文件“未核实清单”U8）
+• Antigravity 网页池 Claude 额度现状：未核实（U1，见第6章）。（出处：证据文件“未核实清单”U1）
+• Gemini AI Pro 用量数字：未核实（U4，见第6章）。（出处：证据文件“未核实清单”U4）
+• Healthchecks.io 侧最近 ping 成功状态：未核实（U5，见第6章）。（出处：证据文件“未核实清单”U5）
 
-### 5.3 后备队（火山方舟＋Gemini API，只作故障秒切顶岗）
+第6章 未核实事项（U1–U8，原样标未核实）
 
-- 秒切机制：免费层故障时自动改派链，付费只烧故障期；衔接顺序与顶岗范围见 `free-layer-failover-checklist.md`。
-- 火山方舟 1 号：仅豆包 Pro（doubao-seed-2-1-pro）验过可用；名册其余型号未开通/未验。豆包 Pro 已通过评估岗替补能力测试（与 Grok 2 号主评总体判断一致、风险面多抓 3 项），是否正式任替补待用户拍板。
-- 火山方舟 2 号（Agent Plan 周流量套餐）：只许 Agent 工具内交互使用，禁批量自动化。
-- Gemini API（约 $10 余额）：最后防线终审专用，余额未核实。
-- DeepSeek 无 API key（用户明确：从来没有、也不要；只有网页版）。
+证据来源：证据文件“未核实清单（只有记录、本轮无实物）”。
 
-### 5.4 WorkBuddy（两个，不是一个）
-
-- 真 WorkBuddy：腾讯桌面 App 在用户 PC（账号显示名「恕」）＋网页版 workbuddy.cn/app（微信扫码登录）。网页版沙箱：文件不跨会话保存、无常驻进程、能联网/SSH 握手但无钥匙；有持久容器两类（项目 BETA、资料库 Team 空间）。
-- Muse 的「WorkBuddy」：Muse 侧栏的派单台 space，与真 App 无连接。
-- GitHub 连接器只读为厂商设计（写回 403、无升级路）；官方 Open API 对个人不开。
-- 部署后状态：执行层项目「AI团队执行层」已建、5 张执行卡已入其计划——此事证据为部署会话记录＋看板状态文字；产出直入项目资产未证实（首单文件落在其资料库而非项目资产盘，仓库仍是唯一可靠正本）。
-
----
-
-## 第 6 章 未结事项与已知缺口
-
-### 6.1 未结事项（事实陈述，均有指针）
-
-1. **流程状态机未建（暂停）**：规格已定（纯代码、住腾讯云服务器、写死顺序防重派、发包前验签字/材料）。卡点：按用户硬条件须 Grok 2 号派同账户（Andy）Cursor 建，用户已给 Andy 登 Cursor，但该 Cursor 要 API 密钥、用户没有；用户 2026-12-04 令先停、回来再议。在它建成前，流程顺序靠人＋巡检盯，无机器校验（第四轮 K12「顺序靠人抓错」至今未根治）。
-2. **董秘断流 15 分钟实战演练未做**：手册已备；D2 顶班接管机制未经实战验证。待用户择时下令。
-3. **网关口令是否交给 WorkBuddy 待拍板**：口令只存服务器 gateway.env（600）。不交＝WorkBuddy 永远只能由 Muse 侧代落库（现状）；交＝它可自主落库（仍过扫描＋提交器）。WorkBuddy 回执另提一次性/短时效口令方案。看板董秘窗当前任务明列此项待拍板。
-4. **执行卡 02/04/05 哈希差异待定性**：见差异 D1。Muse 已建议按仓库版为正本结案，用户未明确点头；看板员工/董秘两窗当前任务即此项。
-5. **pilot-flow-watch-5min 巡检待关**：原链已达终点，巡检多轮建议关闭，待用户点头（不擅自关）。
-6. **审查链试跑复评未到点**：2026-12-11 用数据定去留，在此之前席位按现行口径运行。
-7. **干净 Chrome 专用档案缓办**：用户令「不用搞了」；扩展干扰靠用户自行关扩展缓解，真凶未逐一实证。
-
-### 6.2 仅见于记录、本轮未核实清单（不许当现状计分）
-
-| # | 条目 | 记录出处 | 本轮为何没核实 |
+| # | 条目 | 记录出处 | 状态 |
 |---|---|---|---|
-| U1 | Antigravity 网页池 Claude 额度现状（记录称 2026-12-04 晚已耗尽） | 用户当晚口述＋MEMORY | 无低成本实查路；下次终审派单前必须先验活 |
-| U2 | WorkBuddy app 内「AI团队执行层」项目、项目指令、5 张计划卡的界面实况 | 部署会话记录、看板状态文字 | 本轮无 WorkBuddy app 实读通道 |
-| U3 | Grok 2 Bot 命令包已被用户粘贴进 Grok 2 号上岗 | 交付记录 | 文件本体已实证（4.2/2.3），粘贴动作无回执 |
-| U4 | Gemini AI Pro 用量 17% 等账号数字 | 2026-12-04 18:47 记账 | 本轮未复查，数字会过期 |
-| U5 | Healthchecks.io 侧最近 ping 成功状态 | 服务器 heartbeat 文件与 cron 在册 | 未登 Healthchecks 外部核验 |
-| U6 | Google Drive「AI团队-敏感材料」规则文件现状 | D1 落地记录 | 本轮未读 Drive |
-| U7 | ai-team 仓库总体积约 877 KB | 运维代理记录 | 本轮只读了 team-process 目录与根目录前 20 条，未全库称重 |
-| U8 | 各免费通道此刻登录态（哨兵判定全故障，见 D2） | 哨兵 tick 日志 | 未逐通道人工验活 |
+| U1 | Antigravity 网页池 Claude 额度现状（记录称 2026-12-04 晚已耗尽） | 用户当晚口述＋MEMORY | 未核实 |
+| U2 | WorkBuddy app 内「AI团队执行层」项目、项目指令、5 张计划卡界面实况 | 部署会话记录、看板状态文字 | 未核实 |
+| U3 | Grok 2 Bot 命令包已被用户粘贴进 Grok 2 号上岗（文件本体 3,282 字节已证实，粘贴动作无回执） | 交付记录 | 未核实 |
+| U4 | Gemini AI Pro 用量数字（5h 窗 0%、周 17%、重置 2026-12-09 09:37） | 2026-12-04 18:47 记账 | 未核实 |
+| U5 | Healthchecks.io 侧最近 ping 成功状态（服务器 heartbeat 文件与 cron 已证实，外部侧未登入核验） | 服务器实查＋记录 | 未核实 |
+| U6 | Google Drive「AI团队-敏感材料」规则文件现状 | D1 落地记录 | 未核实 |
+| U7 | ai-team 仓库总体积约 877 KB | 运维代理记录 | 未核实 |
+| U8 | 各免费通道此刻真实登录态 | 仅有哨兵探活口径，见 D2 | 未核实 |
 
-### 6.3 差异清单（记录 vs 实物，当场写明）
+第7章 差异清单（D1–D6 原文照录）
 
-| # | 差异 | 记录怎么说 | 实物是什么 |
+证据来源：证据文件“差异清单”。以下原文照录，不作粉饰。
+
+| # | 差异 | 记录/一侧 | 实物/另一侧 |
 |---|---|---|---|
-| D1 | 执行卡三件字节/哈希对不上 | 回执 00 的交付件清单：02＝4,439 字节 sha `2ad423b2…`、04＝2,814 字节 sha `df40de83…`、05＝3,326 字节 sha `0de65521…` | 仓库版（正本）实测：02＝4,411 字节、04＝2,783 字节、05＝3,308 字节（各少 28/31/18 字节）；01（4,116）、03（2,788）与清单完全一致。原始粘出环节丢字，清单版原件已不存在，仓库版为唯一存世版、正文完整 |
-| D2 | 哨兵口径与「免费层主力在岗」叙事张力 | 系统叙事：免费层是主力、坚持不换、保活在册 | 哨兵 tick 当轮连续三拍均判 `free_up=False`「免费层仍全故障，新任务继续走顶岗链」。该判定来自状态机探活层（读执行层回写状态），本轮未逐通道复核——两种可能：免费层真全故障，或探活口径/回写状态过期。**请评估方重点核查此条** |
-| D3 | 「systemd 托管」形态未直读 | 小本子第 44/47 条：提交器与哨兵已由 systemd 托管、kill 后 5 秒自拉实测通过 | 本轮 exec 环境 systemctl 查三单元均「could not be found」（运行域不同）；但三份运行产物（哨兵日志、submitter-health.json、队列看门狗状态）均为当轮新写入，进程在跑属实。托管形态标「部分核实」 |
-| D4 | 员工窗内部模型口径不一 | 部署口径：WorkBuddy 网页版新任务默认模型＝DeepSeek-V4.1-Flash（0.11×） | 看板员工窗 model 字段实读＝Doubao，detail 写「内部模型：Doubao / DeepSeek / 便宜中国 API（待定）」。两处口径未对齐，待对账 |
-| D5 | 服务器 boardcheck 与巡检口径的数字差 | 巡检口径：企划部 8 窗与证据一致 | 服务器 gatekeeper 当轮日志：`BOARDCHECK total=11 verified=8 no_evidence=3`——11 项里 3 项无证据。两套口径集合不同（11 项≠8 窗），数字并列于此防混读，3 项无证据的具体构成待查 |
+| D1 | 执行卡三件字节对不上 | 回执 00 清单：02＝4,439（sha 2ad423b2…）、04＝2,814（df40de83…）、05＝3,326（0de65521…） | 仓库版实测：02＝4,411、04＝2,783、05＝3,308（少 28/31/18 字节）；01、03 与清单一致。清单版原件已不存在 |
+| D2 | 哨兵判免费层全故障 | 系统叙事：免费层主力在岗、保活 cron 在册（第 4 节已证实） | 哨兵末三拍均判 free_up=False「免费层仍全故障，走顶岗链」；探活层口径与真实登录态未逐通道复核 |
+| D3 | systemd 托管形态未直读 | 小本子第 44/47 条：提交器/哨兵已 systemd 托管、kill 自拉实测通过 | 本轮 systemctl 查不到单元（运行域不同）；单元文件本体已证实存在 |
+| D4 | 员工窗模型口径不一 | 部署口径：WorkBuddy 网页版默认 DeepSeek-V4.1-Flash（0.11×） | 看板员工窗 model 实读＝Doubao，detail 列「Doubao / DeepSeek / 便宜中国 API（待定）」 |
+| D5 | boardcheck 无证据 3 项 | 巡检口径：企划部 8 窗与证据一致 | 服务器日志 BOARDCHECK total=11、no_evidence=3（11 项集合≠8 窗，构成待查） |
+| D6 | 本地服务运行产物冻结 | 记录：哨兵 10 分钟常态运行、提交器在岗 | 日志/health/看门狗状态全停在 2026-12-05 00:28–00:35Z，05:33Z 复查无新写入；写单滞留靠人工 --once 才提交（详见第 2 节） |
 
----
+第8章 历史评分线（仅作背景）
 
-## 第 7 章 历史评分线
+• 背景（按任务指定，仅作背景，不属本证据文件取证项）：42→51→58，补丁预期 66。
 
-| 轮次 | 时间 | 评估方 | 分数 | 备注 |
-|---|---|---|---|---|
-| 第二轮外审 | 2026-12-04 | 第三方 | **42/100** 不合格 | 病根：自然语言规矩代替确定性代码 |
-| 第三轮外审 | 2026-12-04 | 第三方 | **51/100** 不合格（42→51，＋9） | 15 项问题（6 致命＋6 中等＋3 小）；证据口径：29 项中 5 项真落地、16 项纸面、8 项无证据 |
-| 第四轮 | 2026-12-04 | Gemini 网页版（Neon＋thinking High，专用评估对话） | 现状 **58/100**（42→51→58）；16 条补丁全落实后预期 **66/100** | 其重组建议（砍一审等）已经用户逐条裁决：采纳者已并入现行系统（第 2.2 节），未采纳者（秘书换人等）已明确否决 |
-
-42/51 两分见第三轮送审材料与第四轮包 Gate 0 出处栏；58/66 见小本子第 29 条（评估对话与导出文档链接在该条内）。本轮（第五轮）请评估方在同一把证据尺子下给当前分，并逐项说明与 58 分相比的涨跌归因——特别是：补丁落实后的实物增量（网关/提交器/哨兵/部署/Orca 直连）值多少分、未结项（状态机、断流演练、口令交付）扣多少分、差异 D2（哨兵判免费层全故障）若属实应扣多少分。
-
----
-
-（本包推送记录：经写库网关通道提交 ai-team 库 `team-process/team-process-v5-current-system-package.md`，提交号与读回字节数见推送回执，不预填。）
+——现状包 v5（证据版）完——
